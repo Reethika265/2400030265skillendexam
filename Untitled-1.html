@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+<input id="search" placeholder="Search by name or roll no" onkeyup="filterStudents()">
+
+<ul id="students">
+  <li>101 - Amit</li>
+  <li>102 - Bhavna</li>
+  <li>103 - Charles</li>
+  <li>104 - Deepa</li>
+</ul>
+
+<script>
+function filterStudents() {
+  const q = document.getElementById("search").value.toLowerCase();
+  const items = document.querySelectorAll("#students li");
+  items.forEach(li => {
+    li.style.display = li.textContent.toLowerCase().includes(q) ? "" : "none";
+  });
+}
+</script>
+</body>
+</html>
